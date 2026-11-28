@@ -79,9 +79,9 @@ B -- No --> C[throw resourceNotFoundException]
 B -- Yes --> D[search about hotels]
 D --> E[Show hotels to customer]
 E --> F[confirm booking]
-F -- > G[write customer's data]
-
-
-
+F --> G[write customer's data]
+G --> H[payment process]
+H --> J[save in DB]
+J --> K[return Booking_hotel]
 ```
 
