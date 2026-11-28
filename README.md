@@ -73,15 +73,65 @@ erDiagram
 
 ```mermaid
 flowchart TD
-  A[write book's details] -->B{Is details right ?}
+  A[write booking's details] -->B{Is details right ?}
 
-B -- No --> C[throw resourceNotFoundException]
+B -- No --> C[throw exceptoin("Action input is not valid")]
 B -- Yes --> D[search about hotels]
 D --> E[Show hotels to customer]
-E --> F[confirm booking]
+E --> F[select && confirm booking]
 F --> G[write customer's data]
 G --> H[payment process]
 H --> J[save in DB]
 J --> K[return Booking_hotel]
 ```
+
+#### sequence 
+
+```mermaid
+    sequenceDiagram
+    actor Actor
+    participant BC as BookingController
+    participant BS as BookingService
+    participant BR as BookingRepo
+
+    Actor->>BC: POST /api/v1/booking
+    Actor->>BC: Book(bookingHotel)
+
+    BC->>BS: bookHotel(bookingHotel)
+    BS->>BR: saveBooking(bookingHotel)
+
+    BR-->>BS: Optional(bookingHotel)
+    BS-->>BC: bookingHotel
+    BC-->>Actor: bookingHotelResponse
+
+    Note over Actor,BC: HTTP 201 CREATED
+```
+        
+#### Pseudocode 
+
+```text
+    FUNCTION bookHotel(BookingHotel)
+        BookingHotel bookingHotel = BookingHotelRepository.save(BookingHotel);
+         RETURN bookingHotel
+    END
+```
+
+### 2.Booking History 
+
+#### flow chart 
+
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Log in]
+    B --> C{Is customer exists?}
+
+    C -->|No| D[Throw ResourceNotFound<br/>"Customer not found"]
+    C -->|Yes| E[Return at least 100 booking hotels]
+
+    style A stroke:#ff3333,stroke-width:2px
+    style D color:#ff3333,stroke:#ff3333
+```
+
+#### sequence 
 
