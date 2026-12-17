@@ -20,6 +20,20 @@ A Booking Web Application is an online platform that allows users to search and 
 - 5.7 m booking per month
 - read 1000+ booking per 5 second
 
+  #### storage estimate
+  5.7 million Booking per unit month \n
+  190k Booking per day -> suppose that size of store booking in database is 1000 Bytas or 1MD \n
+  190 * 1 MB = 190MB in day
+  if we want store for 10 year then 190 * 365 * 10 = 693500 MB / 1000 = 693.5 GM
+
+  #### Bandwidth estimate
+  100 million search per day
+  100 million * .5 MB
+  50 million MB/day / 24
+  2083333.33 MB/hour / 1000
+  2083.33333 GM/hour 
+  
+
 ## System design 
 
 ```mermaid
