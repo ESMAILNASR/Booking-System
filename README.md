@@ -1,5 +1,21 @@
 # Booking-System
-A Booking Web Application is an online platform that allows users to search and reserve services such as hotels and flights services.
+A Booking Web Application is an online platform that allows users to search and reserve services such as hotels and flights services. 
+
+## System analysis 
+
+### 1-Function requirement  
+1-Booking hotel 
+2-Booking flying 
+3-search hotel in external API 
+4-filter booking 
+
+### 2-Non-Function requirement 
+1-the system should be able to handle process a certain hundreds with a second 
+2-the system shall have an uptime of 99.9% munually (because different countries's time around world)
+3-the system shall support up 1,200 price search per seconds 
+
+## System design 
+
 
 ## Booking management 
 The booking feature provides customer-scoped operations for book hotel, book flight, get booking details, cancel booking, get booking history and  SMS or Email Confirmation booking. This section documents its REST contracts, validation rules, request flows, and persistence behavior. 
