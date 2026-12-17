@@ -14,8 +14,89 @@ A Booking Web Application is an online platform that allows users to search and 
 - 2-the system shall have an uptime of 99.9% munually (because different countries's time around world)
 - 3-the system shall support up 1,200 price search per seconds 
 
+### key data like sky scanner 
+- 160 million monthy users worldwide
+- 100 million price searched per day
+- 5.7 m booking per month
+- read 1000+ booking per 5 second
+
 ## System design 
 
+```mermaid
+
+flowchart TB
+    %% Clients
+    subgraph Clients
+        C1[Client 1]
+        C2[Client 2]
+        C3[Client 3]
+    end
+
+    %% Entry Layer
+    LB[Load Balancer]
+    SS[Spring Security]
+
+    C1 -->|Request| LB
+    C2 -->|Request| LB
+    C3 -->|Request| LB
+
+    LB --> SS
+
+    %% Application Layer
+    subgraph Application["Monolithic Application - Multiple Instances"]
+        WS1[Web Server 1]
+        WS2[Web Server 2]
+        WS3[Web Server 3]
+    end
+
+    SS --> WS1
+    SS --> WS2
+    SS --> WS3
+
+    %% Cache Layer
+    subgraph Cache["Caching Layer - Redis"]
+        R1[(Redis Server 1)]
+        R2[(Redis Server 2)]
+    end
+
+    WS1 <-->|Read / Write| R1
+    WS2 <-->|Read / Write| R1
+    WS3 <-->|Read / Write| R2
+
+    %% Database Layer
+    subgraph Database["Database Layer"]
+        DB[(Primary Database)]
+        Replica[(Read Replica)]
+    end
+
+    WS1 -->|Write| DB
+    WS2 -->|Write| DB
+    WS3 -->|Write| DB
+
+    WS1 -->|Read| Replica
+    WS2 -->|Read| Replica
+    WS3 -->|Read| Replica
+
+    DB -->|Replication| Replica
+
+    %% External Providers
+    subgraph Providers["External Providers"]
+        M1[Provider Integration 1]
+        M2[Provider Integration 2]
+        HAPI[Hotel Provider API]
+        FAPI[Flight Provider API]
+    end
+
+    WS1 --> M1
+    WS2 --> M2
+    WS3 --> M1
+
+    M1 --> HAPI
+    M1 --> FAPI
+    M2 --> HAPI
+    M2 --> FAPI
+
+```
 
 ## Booking management 
 The booking feature provides customer-scoped operations for book hotel, book flight, get booking details, cancel booking, get booking history and  SMS or Email Confirmation booking. This section documents its REST contracts, validation rules, request flows, and persistence behavior. 
