@@ -4,15 +4,15 @@ A Booking Web Application is an online platform that allows users to search and 
 ## System analysis 
 
 ### 1-Function requirement  
-1-Booking hotel 
-2-Booking flying 
-3-search hotel in external API 
-4-filter booking 
+# 1-Booking hotel 
+# 2-Booking flying 
+# 3-search hotel in external API 
+# 4-filter booking 
 
 ### 2-Non-Function requirement 
-1-the system should be able to handle process a certain hundreds with a second 
-2-the system shall have an uptime of 99.9% munually (because different countries's time around world)
-3-the system shall support up 1,200 price search per seconds 
+# 1-the system should be able to handle process a certain hundreds with a second 
+# 2-the system shall have an uptime of 99.9% munually (because different countries's time around world)
+# 3-the system shall support up 1,200 price search per seconds 
 
 ## System design 
 
