@@ -30,11 +30,11 @@ A Booking Web Application is an online platform that allows users to search and 
   100 million search per day \
   100 million * .5 MB \
   50 million MB/day / 24 \ 
-  2083333.33 MB/hour / 1000 \
-  2083.33333 GM/hour 
+  2083333.33 MB/hour / 1000  \
+  2083.33333 GB/hour 
   
 
-## System design 
+## System Design Architecture
 
 ```mermaid
 
