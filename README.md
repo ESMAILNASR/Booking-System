@@ -115,7 +115,7 @@ flowchart TB
 ## Booking management 
 The booking feature provides customer-scoped operations for book hotel, book flight, get booking details, cancel booking, get booking history and  SMS or Email Confirmation booking. This section documents its REST contracts, validation rules, request flows, and persistence behavior. 
 
-### Architecture Overview 
+### DataBase Architecture  
 The Booking module is modeled around book as the main business resource.  
 
 ```mermaid
@@ -186,7 +186,7 @@ erDiagram
 flowchart TD
   A[write booking's details] -->B{Is details right ?}
 
-B -- No --> C[throw exceptoin("Action input is not valid")]
+B -- No --> C[throw exceptoin"Action input is not valid"]
 B -- Yes --> D[search about hotels]
 D --> E[Show hotels to customer]
 E --> F[select && confirm booking]
@@ -237,7 +237,7 @@ flowchart TD
     A([Start]) --> B[Log in]
     B --> C{Is customer exists?}
 
-    C -->|No| D[Throw ResourceNotFound<br/>"Customer not found"]
+    C -->|No| D[Throw ResourceNotFound "Customer not found"]
     C -->|Yes| E[Return at least 100 booking hotels]
 
     style A stroke:#ff3333,stroke-width:2px
