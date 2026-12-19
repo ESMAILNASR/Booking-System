@@ -249,5 +249,43 @@ flowchart TD
     style D color:#ff3333,stroke:#ff3333
 ```
 
-#### sequence 
+#### sequence  
 
+```mermaid 
+sequenceDiagram
+    actor  A as client
+    participant BC as BookingController
+    participant BS as BookingService
+    participant BR as BookingRepo 
+
+    A ->>BC: POST /api/v1/booking
+    A ->>BC: getBookingByCustimerId(bookingHotel)
+
+    BC->>BS: getBookingByCustomerId(bookingHotel) 
+    
+    
+    BS->>BR: findBookingByCustomerId(bookingHotel)
+    alt custmer found 
+      BR-->>BS: List<bookingHotel>
+      BS-->>BC: List<bookingHotel>
+      BC-->>A: bookingHotelResponse 
+    else <customer not found>
+      BR -->> BS:  
+      BS -->> BC: throw ResourceNotFoundException 
+      BC -->> A : the cumstmer not found 
+       
+    
+    
+    
+    Note over A,BC: HTTP 200
+    Note over A,BC: HTTP 404 Not Found 
+```         
+
+#### Pseudocode 
+
+```mermaid
+start 
+function getBookingByCustomerId(int CustomerId) 
+  List<BookingHotel> bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin());
+end
+```
