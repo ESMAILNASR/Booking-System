@@ -186,7 +186,7 @@ erDiagram
 flowchart TD
   A[write booking's details] -->B{Is details right ?}
 
-B -- No --> C[throw exceptoin (Action input is not valid) ]
+B -- No --> C[throw exceptoin Action input is not valid ]
 B -- Yes --> D[search about hotels]
 D --> E[Show hotels to customer]
 E --> F[select && confirm booking]
@@ -200,22 +200,27 @@ J --> K[return Booking_hotel]
 
 ```mermaid
     sequenceDiagram
-    actor Actor
+    actor  A as client
     participant BC as BookingController
     participant BS as BookingService
-    participant BR as BookingRepo
+    participant BR as BookingRepo 
+    participant C as cashing
 
-    Actor->>BC: POST /api/v1/booking
-    Actor->>BC: Book(bookingHotel)
+    A ->>BC: POST /api/v1/booking
+    A ->>BC: Book(bookingHotel)
 
-    BC->>BS: bookHotel(bookingHotel)
+    BC->>BS: bookHotel(bookingHotel) 
+    BS ->> C: checkFromBooking 
+    C -->> BS:  
+    BS -->> A :if booking not found throw rescoureNotFoundException
+    
     BS->>BR: saveBooking(bookingHotel)
 
     BR-->>BS: Optional(bookingHotel)
     BS-->>BC: bookingHotel
-    BC-->>Actor: bookingHotelResponse
+    BC-->>A: bookingHotelResponse
 
-    Note over Actor,BC: HTTP 201 CREATED
+    Note over A,BC: HTTP 201 CREATED
 ```
         
 #### Pseudocode 
@@ -237,7 +242,7 @@ flowchart TD
     A([Start]) --> B[Log in]
     B --> C{Is customer exists?}
 
-    C -->|No| D[Throw ResourceNotFound "Customer not found"]
+    C -->|No| D[Throw ResourceNotFound Customer not found]
     C -->|Yes| E[Return at least 100 booking hotels]
 
     style A stroke:#ff3333,stroke-width:2px
