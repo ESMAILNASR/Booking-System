@@ -186,7 +186,7 @@ erDiagram
 flowchart TD
   A[write booking's details] -->B{Is details right ?}
 
-B -- No --> C[throw exceptoin"Action input is not valid"]
+B -- No --> C[throw exceptoin (Action input is not valid) ]
 B -- Yes --> D[search about hotels]
 D --> E[Show hotels to customer]
 E --> F[select && confirm booking]
