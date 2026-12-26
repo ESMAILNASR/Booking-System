@@ -283,7 +283,7 @@ sequenceDiagram
 
 #### Pseudocode 
 
-```mermaid 
+```text 
 FUNCTION getBookingByCustomerId(int CustomerId) 
   List<BookingHotel> bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin()); 
   RETURN bookingHotels;
