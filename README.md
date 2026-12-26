@@ -269,11 +269,11 @@ sequenceDiagram
       BR-->>BS: List<bookingHotel>
       BS-->>BC: List<bookingHotel>
       BC-->>A: bookingHotelResponse 
-    else <customer not found>
+    else customer not found
       BR -->> BS:  
       BS -->> BC: throw ResourceNotFoundException 
       BC -->> A : the cumstmer not found 
-       
+    end
     
     
     
@@ -283,8 +283,7 @@ sequenceDiagram
 
 #### Pseudocode 
 
-```mermaid
-start 
+```mermaid 
 function getBookingByCustomerId(int CustomerId) 
   List<BookingHotel> bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin());
 end
