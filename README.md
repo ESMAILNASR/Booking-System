@@ -285,6 +285,7 @@ sequenceDiagram
 
 ```mermaid 
 FUNCTION getBookingByCustomerId(int CustomerId) 
-  List FORM BookingHotel bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin());
+  List<BookingHotel> bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin()); 
+  RETURN bookingHotels;
 end
 ```
