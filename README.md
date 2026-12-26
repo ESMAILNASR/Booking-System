@@ -284,7 +284,7 @@ sequenceDiagram
 #### Pseudocode 
 
 ```mermaid 
-function getBookingByCustomerId(int CustomerId) 
+FUNCTION getBookingByCustomerId(int CustomerId) 
   List<BookingHotel> bookingHotels = bookingHotelRepo.getBookingById(CustomerId).orThorw(new ResourceNotFoundExceptoin());
 end
 ```
